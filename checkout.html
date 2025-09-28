@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax Coffee - إتمام الطلب</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo" style="font-family: 'Pacifico', cursive;">Relax Coffee ☕</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="menu.html">قائمة المشروبات</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="gallery.html">معرض الصور</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-title-v2">
+            <h1>إتمام الطلب</h1>
+            <p>خطوات قليلة تفصلك عن الاستمتاع بقهوتك.</p>
+        </div>
+
+        <div class="container">
+            <form action="thank-you.html" method="post" class="checkout-layout">
+                <div class="customer-details">
+                    <h3>1. تفاصيل التوصيل</h3>
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">العنوان بالتفصيل</label>
+                        <textarea id="address" name="address" rows="4" required></textarea>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <a href="menu.html" class="back-to-menu-btn"><i class="fas fa-arrow-right"></i> الرجوع إلى القائمة</a>
+                    
+                    <h3>2. طلبك</h3>
+                    <div class="summary-box">
+                        <div class="summary-item">
+                            <label for="product-name" class="product-label">اسم المنتج:</label>
+                            <input type="text" id="product-name" name="product-name" class="product-input" placeholder="اكتب اسم المنتج هنا..." required>
+                        </div>
+                        <div class="summary-item">
+                            <span>السعر (مثال)</span>
+                            <span>18 ريال</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>رسوم التوصيل</span>
+                            <span>5 ريال</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>المجموع الكلي (تقريبي)</span>
+                            <span>23 ريال</span>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">3. طريقة الدفع</h3>
+
+                    <div class="payment-options">
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <span class="radio-label">
+                                <i class="fas fa-money-bill-wave"></i>
+                                الدفع عند الاستلام
+                            </span>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="card">
+                            <span class="radio-label">
+                                <i class="fas fa-credit-card"></i>
+                                الدفع ببطاقة الائتمان
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-submit-order">تأكيد الطلب الآن</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <footer class="main-footer">
+       </footer>
+
+</body>
+</html>

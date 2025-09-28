@@ -1,0 +1,976 @@
+/* --- إعدادات أساسية --- */
+:root {
+    --primary-color: #6F4E37; /* بني القهوة */
+    --secondary-color: #F5F5DC; /* بيج كريمي */
+    --dark-color: #3a2d22; /* لون غامق */
+    --light-color: #ffffff; /* لون فاتح */
+    --font-family: 'Cairo', sans-serif; /* خط عربي أنيق */
+}
+
+* {
+    box-sizing: border-box; /* تضمين الحواف والهوامش في الحجم الكلي */
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    padding: 0; /* إزالة الحشوات الافتراضية */
+}
+
+body {
+    font-family: var(--font-family); /* استخدام الخط المحدد */
+    line-height: 1.6; /* تحسين تباعد الأسطر */
+    background-color: var(--secondary-color); /* خلفية بلون بيج */
+    color: #333; /* لون النص الأساسي */
+    direction: rtl; /* دعم اللغة العربية */
+}
+
+.container {
+    max-width: 1100px; /* أقصى عرض للحاوية */
+    margin: auto; /* توسيط الحاوية */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+    padding: 0 20px; /* حشوة جانبية */
+}
+
+h1, h2, h3 {
+    color: var(--dark-color); /* لون العناوين */
+}
+
+h2 {
+    text-align: center; /* توسيط العنوان */
+    margin-bottom: 40px; /* مسافة أسفل العنوان */
+    font-size: 2.5rem; /* حجم الخط */
+}
+
+p {
+    margin-bottom: 1rem; /* مسافة أسفل الفقرة */
+}
+
+/* --- الهيدر وشريط التنقل --- */
+.main-header {
+    background: var(--light-color); /* خلفية الهيدر بلون فاتح */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ظل خفيف للهيدر */
+    padding: 1rem 0; /* حشوة رأسية للهيدر */
+    position: sticky; /* تثبيت الهيدر عند التمرير */
+    top: 0; /* تثبيت في أعلى الصفحة */
+    z-index: 1000; /* ترتيب الظهور فوق العناصر الأخرى */
+}
+
+.main-header .container {
+    display: flex; /* عرض مرن للعناصر */
+    justify-content: space-between; /* توزيع العناصر بالتساوي */
+    align-items: center; /* محاذاة العناصر عموديًا */
+}
+
+.logo {
+    color: var(--primary-color); /* لون الشعار */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    font-family: Georgia, 'Times New Roman', Times, serif; /* خط الشعار */
+    font-size: 1.8rem; /* حجم الشعار */
+    font-weight: 700; /* وزن الخط ثقيل */
+    text-transform: uppercase; /* تحويل الحروف إلى كبيرة */
+    letter-spacing: 1px; /* تباعد بين الحروف */
+    display: inline-block; /* عرض الشعار كعنصر سطر */
+    transition: transform 0.3s ease, color 0.3s ease; /* حركة انتقالية ناعمة */
+}
+
+.logo:hover {
+    color: var(--dark-color); /* تغيير لون الشعار عند المرور */
+    transform: scale(1.05); /* تكبير بسيط للشعار */
+}
+
+.main-nav ul {
+    list-style: none; /* إزالة نمط القائمة */
+    display: flex; /* عرض مرن للعناصر */
+}
+
+.main-nav ul li {
+    margin-right: 20px; /* مسافة بين عناصر القائمة */
+}
+
+.main-nav ul li a {
+    text-decoration: none; /* إزالة الخط تحت الرابط */
+    color: var(--dark-color); /* لون الرابط */
+    font-weight: bold; /* جعل النص عريض */
+    padding: 5px 10px; /* حشوة داخل الرابط */
+    transition: color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+    color: var(--primary-color); /* تغيير اللون عند المرور أو التفعيل */
+}
+
+/* --- قسم الهيرو (السلايدر) --- */
+.hero {
+    height: 70vh; /* ارتفاع قسم الهيرو */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('رابط الصورة') no-repeat center center/cover; /* خلفية بصورة وتدرج */
+    color: var(--light-color); /* لون النص أبيض */
+    display: flex; /* عرض مرن */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    text-align: center; /* توسيط النص */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem; /* حجم العنوان */
+    color: var(--light-color); /* لون العنوان أبيض */
+}
+
+.hero-content p {
+    font-size: 1.5rem; /* حجم الفقرة */
+    margin-bottom: 2rem; /* مسافة أسفل الفقرة */
+}
+
+.btn {
+    display: inline-block; /* عرض الزر كسطر */
+    background: var(--primary-color); /* خلفية الزر */
+    color: var(--light-color); /* لون النص داخل الزر */
+    padding: 12px 25px; /* حشوة داخلية للزر */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    border-radius: 5px; /* تدوير الزوايا */
+    font-weight: bold; /* جعل النص عريض */
+    transition: background-color 0.3s ease; /* حركة ناعمة عند تغيير الخلفية */
+}
+
+.btn:hover {
+    background-color: #8b6b50; /* تغيير لون الخلفية عند المرور */
+}
+
+/* --- الأقسام العامة --- */
+section {
+    padding: 60px 0; /* حشوة رأسية للأقسام */
+}
+
+/* --- قسم "من نحن" - Flexbox --- */
+.about-content {
+    display: flex; /* عرض مرن */
+    align-items: center; /* محاذاة عمودية */
+    gap: 40px; /* مسافة بين العناصر */
+}
+
+.about-text, .about-image {
+    flex: 1; /* توزيع المساحة بالتساوي */
+}
+
+.about-image img {
+    width: 100%; /* عرض الصورة بالكامل */
+    border-radius: 10px; /* تدوير الزوايا */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* ظل للصورة */
+}
+
+/* --- قسم المنتجات - Grid --- */
+.featured-products {
+    background: var(--light-color); /* خلفية القسم بلون فاتح */
+}
+
+.products-grid {
+    display: grid; /* عرض شبكي */
+    grid-template-columns: repeat(3, 1fr); /* ثلاث أعمدة متساوية */
+    gap: 30px; /* مسافة بين العناصر */
+}
+
+.product-card {
+    background: #fff; /* خلفية بيضاء للبطاقة */
+    border: 1px solid #ddd; /* حدود خفيفة */
+    border-radius: 8px; /* تدوير الزوايا */
+    overflow: hidden; /* إخفاء المحتوى الزائد */
+    text-align: center; /* توسيط النص */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* ظل خفيف */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* حركة ناعمة */
+}
+
+.product-card:hover {
+    transform: translateY(-10px); /* رفع البطاقة عند المرور */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* زيادة الظل */
+}
+
+.product-card img {
+    width: 100%; /* عرض الصورة بالكامل */
+    height: 200px; /* ارتفاع ثابت للصورة */
+    object-fit: cover; /* ملاءمة الصورة داخل الإطار */
+}
+
+.product-card h3 {
+    margin: 15px 0 10px; /* مسافة حول العنوان */
+}
+
+.product-card p {
+    padding: 0 15px 15px; /* حشوة داخلية للفقرة */
+    font-size: 0.9rem; /* حجم الخط صغير */
+    color: #666; /* لون النص رمادي */
+}
+
+/* --- الفوتر --- */
+.main-footer {
+    background: var(--dark-color); /* خلفية الفوتر بلون غامق */
+    color: var(--light-color); /* لون النص أبيض */
+    text-align: center; /* توسيط النص */
+    padding: 30px 0; /* حشوة رأسية */
+}
+
+.social-icons a {
+    color: var(--light-color); /* لون الأيقونات أبيض */
+    font-size: 1.5rem; /* حجم الأيقونات */
+    margin: 0 10px; /* مسافة بين الأيقونات */
+    transition: color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.social-icons a:hover {
+    color: var(--primary-color); /* تغيير اللون عند المرور */
+}
+
+.main-footer p {
+    margin-top: 15px; /* مسافة أعلى الفقرة */
+    font-size: 0.9rem; 
+}
+/* --- التصميم المتجاوب (Responsive) - (المتطلب رقم ٨) --- */
+@media (max-width: 768px) { /* تطبيق هذه الأنماط عندما يكون عرض الشاشة 768 بكسل أو أقل */
+    
+    .main-header .container {
+        flex-direction: column; /* تحويل اتجاه العناصر داخل الهيدر إلى عمودي */
+    }
+    
+    .main-nav ul {
+        margin-top: 15px; /* إضافة مسافة أعلى القائمة */
+        flex-direction: column; /* عرض عناصر القائمة بشكل عمودي */
+        text-align: center; /* توسيط عناصر القائمة */
+    }
+
+    .main-nav ul li {
+        margin: 5px 0; /* تقليل المسافة بين عناصر القائمة */
+    }
+
+    h1 { font-size: 2.5rem; } /* تقليل حجم عنوان h1 ليتناسب مع الشاشات الصغيرة */
+    h2 { font-size: 2rem; } /* تقليل حجم عنوان h2 كذلك */
+
+    .about-content {
+        flex-direction: column; /* عرض محتوى قسم "من نحن" بشكل عمودي */
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr; /* عرض المنتجات في عمود واحد بدلاً من ثلاثة */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*===================================================================================================================================*/
+
+/* ---  التصميم الاحترافي  لصفحة القائمة (V2) --- */
+
+.menu-grid-v2 {
+    display: grid; /* استخدام شبكة لتوزيع العناصر */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* إنشاء أعمدة تلقائية بعرض لا يقل عن 320 بكسل */
+    gap: 35px; /* مسافة بين عناصر القائمة */
+}
+
+.menu-item-v2 {
+    background: var(--light-color); /* خلفية البطاقة بلون فاتح */
+    border-radius: 15px; /* زوايا البطاقة مستديرة بشكل أنيق */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* ظل ناعم لإبراز البطاقة */
+    overflow: hidden; /* إخفاء أي محتوى يتجاوز حدود البطاقة */
+    display: flex; /* عرض مرن لمحتوى البطاقة */
+    flex-direction: column; /* ترتيب المحتوى عموديًا */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* حركة ناعمة عند التفاعل */
+}
+
+.menu-item-v2:hover {
+    transform: translateY(-10px); /* رفع البطاقة قليلاً عند المرور */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12); /* زيادة الظل لإبراز التفاعل */
+}
+
+/* --- تنسيق الصورة داخل البطاقة --- */
+.menu-item-image {
+    height: 220px; /* ارتفاع ثابت للصورة للحفاظ على تناسق التصميم */
+    width: 100%; /* عرض الصورة بالكامل داخل البطاقة */
+}
+
+.menu-item-image img {
+    width: 100%; /* ملء عرض البطاقة بالكامل */
+    height: 100%; /* ملء ارتفاع البطاقة بالكامل */
+    object-fit: cover; /* قص الصورة لتناسب الإطار دون تشويه */
+    transition: transform 0.4s ease; /* حركة ناعمة عند التكبير */
+}
+
+.menu-item-v2:hover .menu-item-image img {
+    transform: scale(1.05); /* تكبير بسيط للصورة عند المرور */
+}
+
+/* --- تنسيق محتوى البطاقة (النص) --- */
+.menu-item-content {
+    padding: 20px 25px; /* حشوة داخلية للنص */
+    flex-grow: 1; /* السماح للمحتوى بالنمو لملء المساحة */
+    display: flex; /* عرض مرن للمحتوى */
+    flex-direction: column; /* ترتيب المحتوى عموديًا */
+}
+
+.menu-item-header {
+    display: flex; /* عرض مرن للعنوان والسعر */
+    justify-content: space-between; /* توزيع العنوان والسعر على الأطراف */
+    align-items: center; /* محاذاة عمودية للعناصر */
+    margin-bottom: 15px; /* مسافة أسفل العنوان */
+}
+
+.menu-item-header h3 {
+    margin: 0; /* إزالة الهوامش الافتراضية */
+    font-size: 1.5rem; /* حجم العنوان */
+    color: var(--dark-color); /* لون العنوان */
+}
+
+.menu-item-header .price {
+    font-size: 1.5rem; /* حجم السعر */
+    font-weight: 700; /* جعل السعر عريض */
+    color: var(--primary-color); /* لون السعر بلون القهوة */
+    flex-shrink: 0; /* منع السعر من الانضغاط عند تصغير الشاشة */
+    padding-right: 10px; /* مسافة بسيطة بين السعر والعنوان */
+}
+
+.menu-item-content .description {
+    font-size: 0.95rem; /* حجم النص الوصفي */
+    color: #666; /* لون رمادي للنص */
+    line-height: 1.7; /* تحسين تباعد الأسطر */
+    margin-bottom: 0; /* إزالة المسافة السفلية */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*===================================================================================================================================*/
+
+/* --- تنسيقات صفحة "من نحن" --- */
+/* تغيير خلفية الصفحة لتكون بيضاء ناعمة */
+body.page-about {
+    background-color: #fdfdfd; /* خلفية ناعمة للصفحة */
+}
+
+/* 1. تنسيق المقدمة */
+.about-intro {
+    text-align: center; /* توسيط النص */
+    padding: 80px 20px; /* حشوة داخلية للمساحة */
+}
+.about-intro h1 {
+    font-size: 3.2rem; /* حجم كبير للعنوان */
+    font-weight: 900; /* وزن خط ثقيل جدًا */
+    color: var(--dark-color); /* لون غامق للعنوان */
+    line-height: 1.4; /* تباعد بين الأسطر */
+    max-width: 700px; /* عرض أقصى للعنوان */
+    margin: 0 auto 15px auto; /* توسيط مع مسافة سفلية */
+}
+.about-intro p {
+    font-size: 1.2rem; /* حجم متوسط للنص */
+    color: #777; /* لون رمادي للنص */
+    max-width: 500px; /* عرض أقصى للفقرة */
+    margin: 0 auto; /* توسيط الفقرة */
+}
+
+/* 2. تنسيق الصورة الرئيسية */
+.about-feature-image {
+    height: 60vh; /* ارتفاع نسبي للصورة */
+    width: 100%; /* عرض كامل */
+    margin-bottom: 80px; /* مسافة سفلية */
+}
+.about-feature-image img {
+    width: 100%; /* عرض الصورة بالكامل */
+    height: 100%; /* ارتفاع الصورة بالكامل */
+    object-fit: cover; /* ملاءمة الصورة داخل الإطار دون تشويه */
+}
+
+/* 3. تنسيق محتوى القصة */
+.about-story-content {
+    padding: 0 20px; /* حشوة جانبية */
+}
+.container-narrow {
+    max-width: 800px; /* عرض أضيق لسهولة القراءة */
+    margin: 0 auto; /* توسيط المحتوى */
+}
+.about-story-content h2 {
+    text-align: center; /* توسيط العنوان */
+    font-size: 2.5rem; /* حجم كبير للعنوان */
+    margin-bottom: 30px; /* مسافة سفلية */
+    color: var(--dark-color); /* لون غامق للعنوان */
+}
+.about-story-content p {
+    font-size: 1.15rem; /* حجم مناسب للنص */
+    line-height: 2.1; /* تباعد مريح بين الأسطر */
+    color: #444; /* لون رمادي داكن */
+    margin-bottom: 2rem; /* مسافة سفلية */
+}
+
+/* 4. تنسيق الاقتباس البارز */
+.pull-quote {
+    text-align: center; /* توسيط الاقتباس */
+    border: none; /* إزالة الحدود */
+    margin: 60px auto; /* مسافة حول الاقتباس */
+    padding: 0; /* إزالة الحشوة */
+    font-family: 'Lora', serif; /* خط أنيق للاقتباس */
+    font-size: 2.2rem; /* حجم كبير */
+    font-style: italic; /* نمط مائل */
+    color: var(--primary-color); /* لون مميز للاقتباس */
+    max-width: 600px; /* عرض أقصى */
+    line-height: 1.6; /* تباعد بين الأسطر */
+}
+.pull-quote::before, .pull-quote::after {
+    content: ""; /* إزالة علامات الاقتباس الافتراضية */
+}
+
+/* 5. تنسيق قسم فريق العمل */
+.about-team {
+    padding: 80px 0; /* حشوة رأسية */
+    background-color: #fafafa; /* خلفية فاتحة */
+    margin-top: 80px; /* مسافة من الأعلى */
+}
+.about-team h2 {
+    text-align: center; /* توسيط العنوان */
+    font-size: 2.5rem; /* حجم كبير للعنوان */
+    margin-bottom: 60px; /* مسافة سفلية */
+}
+
+/* إعادة استخدام نفس تنسيق الفريق السابق لأنه ممتاز */
+.team-grid {
+    display: grid; /* عرض شبكي */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* أعمدة تلقائية بعرض لا يقل عن 250 بكسل */
+    gap: 30px; /* مسافة بين العناصر */
+    justify-items: center; /* توسيط العناصر داخل الشبكة */
+}
+.team-member {
+    text-align: center; /* توسيط محتوى العضو */
+}
+.team-member img {
+    width: 160px; /* عرض الصورة */
+    height: 160px; /* ارتفاع الصورة */
+    border-radius: 50%; /* جعل الصورة دائرية */
+    object-fit: cover; /* ملاءمة الصورة داخل الإطار */
+    margin-bottom: 20px; /* مسافة سفلية */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* ظل خفيف للصورة */
+    transition: transform 0.3s ease; /* حركة ناعمة عند التفاعل */
+}
+.team-member:hover img {
+    transform: scale(1.05); /* تكبير بسيط عند المرور */
+}
+.team-member h3 {
+    font-size: 1.4rem; /* حجم الاسم */
+    margin-bottom: 5px; /* مسافة سفلية */
+    color: var(--dark-color); /* لون الاسم */
+}
+.team-member p {
+    color: var(--primary-color); /* لون الوظيفة */
+    font-weight: bold; /* جعل النص عريض */
+}
+/* الفيديو*/
+
+.video{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* --- تعديلات للشاشات الصغيرة (Responsive) --- */
+@media (max-width: 768px) {
+    .about-intro h1 {
+        font-size: 2.4rem; /* تقليل حجم العنوان في الشاشات الصغيرة */
+    }
+    .about-feature-image {
+        height: 40vh; /* تقليل ارتفاع الصورة */
+    }
+    .pull-quote {
+        font-size: 1.8rem; /* تقليل حجم الاقتباس */
+    }
+}
+
+
+
+
+
+/*==================================================================================================================================*/
+/* --- التصميم لصفحة معرض الصور V2 --- */
+/* --- التصميم لمعرض الصور (شبكة ديناميكية + نص أنيق) --- */
+.page-title-v2 {
+    text-align: center; /* توسيط عنوان الصفحة */
+    padding: 80px 20px 60px 20px; /* حشوة داخلية من الأعلى والجوانب والأسفل */
+}
+
+.page-title-v2 .decorator {
+    font-size: 2.5rem; /* حجم كبير للعنصر الزخرفي */
+    color: var(--primary-color); /* لون العنصر الزخرفي بلون القهوة */
+    opacity: 0.7; /* شفافية خفيفة لإضفاء نعومة */
+}
+
+.page-title-v2 h1 {
+    font-size: 3.2rem; /* حجم كبير للعنوان */
+    font-weight: 900; /* وزن خط ثقيل جدًا */
+    color: var(--dark-color); /* لون غامق للعنوان */
+    margin: 10px 0 15px 0; /* هوامش أعلى وأسفل للعنوان */
+}
+
+/* هنا يتم تطبيق الخط المميز على كلمة "مقهانا" */
+.page-title-v2 h1 span {
+    font-family: 'Pacifico', cursive; /* خط فني مميز */
+    color: var(--primary-color); /* لون مميز للكلمة */
+    font-weight: 400; /* وزن خفيف لأن الخط الفني لا يحتاج إلى ثقل */
+}
+
+.page-title-v2 p {
+    font-size: 1.2rem; /* حجم متوسط للنص */
+    color: #777; /* لون رمادي للنص */
+    max-width: 500px; /* عرض أقصى للنص */
+    margin: 0 auto; /* توسيط الفقرة */
+}
+
+.gallery-container {
+    max-width: 1200px; /* عرض أقصى للمعرض */
+    margin: 0 auto; /* توسيط المعرض */
+    padding: 0 15px 80px 15px; /* حشوة جانبية وسفلية */
+}
+
+/* 1. تنسيق شبكة الصور (Masonry Grid) */
+.gallery-grid {
+    display: grid; /* استخدام شبكة CSS */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* أعمدة تلقائية بعرض لا يقل عن 250 بكسل */
+    grid-auto-rows: 250px; /* ارتفاع تلقائي للصفوف */
+    grid-auto-flow: dense; /* تعبئة الشبكة بكفاءة */
+    gap: 20px; /* مسافة بين الصور */
+}
+
+/* 2. التحكم في أبعاد الصور */
+.gallery-item.wide {
+    grid-column: span 2; /* جعل العنصر يمتد على عمودين */
+}
+.gallery-item.tall {
+    grid-row: span 2; /* جعل العنصر يمتد على صفين */
+}
+
+/* 3. تنسيق كل عنصر صورة والتأثيرات */
+.gallery-item {
+    position: relative; /* تحديد موضع نسبي لعنصر الصورة */
+    overflow: hidden; /* إخفاء أي محتوى يتجاوز الإطار */
+    border-radius: 15px; /* زوايا مستديرة للبطاقة */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* ظل خفيف للبطاقة */
+}
+
+.gallery-item img {
+    width: 100%; /* عرض الصورة بالكامل */
+    height: 100%; /* ارتفاع الصورة بالكامل */
+    object-fit: cover; /* ملاءمة الصورة داخل الإطار دون تشويه */
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* حركة ناعمة عند التكبير */
+}
+
+/* 4. طبقة التراكب (Overlay) بتصميم جديد */
+.gallery-item .overlay {
+    position: absolute; /* تحديد موضع مطلق فوق الصورة */
+    top: 0; left: 0; /* تغطية كاملة للصورة */
+    width: 100%; height: 100%; /* ملء كامل للعنصر */
+    background-color: rgba(30, 22, 17, 0.7); /* لون بني داكن شفاف */
+    display: flex; /* عرض مرن للمحتوى */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    text-align: center; /* توسيط النص */
+    padding: 20px; /* حشوة داخلية */
+    opacity: 0; /* إخفاء التراكب افتراضيًا */
+    transition: opacity 0.4s ease-in-out; /* حركة ناعمة عند الظهور */
+}
+
+/* 5. تنسيق النص داخل طبقة التراكب */
+.overlay-text {
+    color: var(--light-color); /* لون النص أبيض */
+    transform: translateY(15px); /* تحريك النص للأسفل قليلاً */
+    opacity: 0; /* إخفاء النص افتراضيًا */
+    transition: transform 0.4s ease-in-out 0.1s, opacity 0.4s ease-in-out 0.1s; /* حركة ناعمة عند الظهور */
+}
+
+.overlay-text h3 {
+    font-size: 1.6rem; /* حجم العنوان داخل التراكب */
+    font-weight: 700; /* وزن خط عريض */
+    margin: 0 0 10px 0; /* هوامش سفلية */
+    line-height: 1.3; /* تباعد بين الأسطر */
+}
+
+.overlay-text p {
+    font-size: 1rem; /* حجم النص الوصفي */
+    margin: 0; /* إزالة الهوامش */
+    color: rgba(255, 255, 255, 0.85); /* لون أبيض أقل حدة */
+}
+
+/* إضافة خط فاصل أنيق تحت العنوان */
+.overlay-text h3::after {
+    content: ''; /* محتوى فارغ لإنشاء الخط */
+    display: blck; /* ملاحظة: يجب أن تكون block وليس blck */
+    width: 40px; /* عرض الخط */
+    height: 3px; /* ارتفاع الخط */
+    background-color: var(--primary-color); /* لون الخط */
+    margin: 15px auto 0 auto; /* توسيط الخط أسفل العنوان */
+    opacity: 0.8; /* شفافية خفيفة */
+}
+
+/* 6. تفعيل التأثيرات عند مرور الماوس (Hover) */
+.gallery-item:hover img {
+    transform: scale(1.05); /* تكبير الصورة عند المرور */
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1; /* إظهار طبقة التراكب */
+}
+
+.gallery-item:hover .overlay-text {
+    transform: translateY(0); /* إعادة النص لمكانه الأصلي */
+    opacity: 1; /* إظهار النص */
+}
+
+
+
+
+
+
+/*================================================================================================================================*/
+
+/* --- التصميم الاحترافي لصفحة "تواصل معنا" --- */
+
+.contact-layout {
+    display: grid; /* استخدام شبكة CSS لتقسيم الصفحة */
+    grid-template-columns: 2fr 1.2fr; /* النموذج يأخذ مساحة أكبر من قسم المعلومات */
+    gap: 60px; /* مسافة بين العمودين */
+    padding-bottom: 80px; /* مسافة سفلية للصفحة */
+}
+
+/* 1. تنسيق قسم نموذج التواصل */
+.contact-form-wrapper h2,
+.contact-info-wrapper h2 {
+    font-size: 2rem; /* حجم العنوان */
+    color: var(--dark-color); /* لون غامق للعنوان */
+    margin-bottom: 30px; /* مسافة سفلية */
+    padding-bottom: 10px; /* حشوة سفلية */
+    border-bottom: 2px solid #eee; /* خط سفلي خفيف */
+}
+
+.form-group {
+    margin-bottom: 20px; /* مسافة بين الحقول */
+}
+
+.form-group label {
+    display: block; /* عرض التسمية كسطر مستقل */
+    margin-bottom: 8px; /* مسافة أسفل التسمية */
+    font-weight: bold; /* جعل النص عريض */
+    color: #555; /* لون رمادي متوسط */
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%; /* عرض كامل للحقل */
+    padding: 15px; /* حشوة داخلية */
+    border: 1px solid #ddd; /* حدود خفيفة */
+    border-radius: 8px; /* زوايا مستديرة */
+    font-family: 'Cairo', sans-serif; /* خط عربي أنيق */
+    font-size: 1rem; /* حجم الخط داخل الحقل */
+    transition: all 0.3s ease; /* حركة ناعمة عند التفاعل */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none; /* إزالة الإطار الافتراضي */
+    border-color: var(--primary-color); /* تغيير لون الحدود عند التركيز */
+    box-shadow: 0 0 10px rgba(111, 78, 55, 0.2); /* ظل خفيف بلون القهوة */
+}
+
+/* تنسيق زر الإرسال */
+.btn-submit {
+    display: inline-block; /* عرض الزر كسطر مستقل */
+    background: var(--primary-color); /* خلفية بلون القهوة */
+    color: var(--light-color); /* لون النص أبيض */
+    padding: 15px 30px; /* حشوة داخلية للزر */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    border-radius: 8px; /* زوايا مستديرة */
+    font-weight: bold; /* جعل النص عريض */
+    border: none; /* إزالة الحدود الافتراضية */
+    cursor: pointer; /* تغيير شكل المؤشر عند المرور */
+    font-family: 'Cairo', sans-serif; /* استخدام الخط العربي */
+    font-size: 1.1rem; /* حجم الخط داخل الزر */
+    transition: background-color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.btn-submit:hover {
+    background-color: var(--dark-color); /* تغيير لون الزر عند المرور */
+}
+
+/* 2. تنسيق قسم معلومات التواصل والخريطة */
+.contact-details {
+    margin-bottom: 40px; /* مسافة سفلية للقسم */
+}
+
+.contact-item {
+    display: flex; /* عرض مرن للعناصر */
+    align-items: flex-start; /* محاذاة العناصر من الأعلى */
+    margin-bottom: 25px; /* مسافة بين عناصر التواصل */
+    font-size: 1.1rem; /* حجم النص */
+    color: #333; /* لون النص */
+}
+
+.contact-item i {
+    color: var(--primary-color); /* لون الأيقونة بلون القهوة */
+    font-size: 1.5rem; /* حجم الأيقونة */
+    margin-left: 20px; /* مسافة بين الأيقونة والنص */
+    width: 30px; /* عرض ثابت للأيقونة */
+    text-align: center; /* توسيط الأيقونة داخل المساحة */
+}
+
+.map-wrapper iframe {
+    border-radius: 10px; /* زوايا مستديرة للخريطة */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* ظل خفيف للخريطة */
+}
+
+/* --- تنسيقات التحقق من صحة البيانات (Validation) --- */
+
+/* تلوين الحقل باللون الأحمر عند وجود خطأ بعد محاولة المستخدم للكتابة */
+.form-group input:not(:placeholder-shown):invalid,
+.form-group textarea:not(:placeholder-shown):invalid {
+    border-color: #e74c3c; /* لون أحمر للحدود */
+    box-shadow: 0 0 10px rgba(231, 76, 60, 0.2); /* ظل أحمر خفيف */
+}
+
+/* --- تعديلات للشاشات الصغيرة --- */
+@media (max-width: 992px) {
+    .contact-layout {
+        grid-template-columns: 1fr; /* تحويل التخطيط إلى عمود واحد */
+        gap: 80px; /* زيادة المسافة بين الأقسام */
+    }
+}
+
+
+
+
+
+
+
+
+/*=================================================================================================================================*/
+
+
+/* --- تنسيقات زر الطلب في صفحة القائمة --- */
+/* --- تصميم احترافي لزر "اطلب الآن" --- */
+
+.order-action {
+    margin-top: 50px; /* دفع الزر إلى أسفل البطاقة */
+    padding-top: 40px; /* مسافة بين الوصف والزر */
+    padding-bottom: 50px; /* مسافة سفلية للزر */
+    padding-left: 200px; /* حشوة من اليسار */
+    padding-right: 200px; /* حشوة من اليمين */
+    border-top: 1px solid #f0f0f0; /* خط فاصل خفيف أعلى الزر */
+}
+
+.btn-order {
+    display: flex; /* عرض مرن يسمح بظهور الأيقونة والنص جنبًا إلى جنب */
+    justify-content: center; /* توسيط المحتوى أفقيًا */
+    align-items: center; /* توسيط المحتوى عموديًا */
+    gap: 10px; /* مسافة بين الأيقونة والنص */
+    
+    width: 100%; /* عرض الزر بالكامل */
+    text-align: center; /* توسيط النص داخل الزر */
+    background: linear-gradient(145deg, var(--primary-color), #8a6d58); /* تدرج لوني يعطي عمق */
+    color: var(--light-color); /* لون النص أبيض */
+    padding: 14px; /* حشوة داخلية للزر */
+    border-radius: 10px; /* زوايا مستديرة */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    font-weight: bold; /* جعل النص عريض */
+    font-size: 1rem; /* حجم النص داخل الزر */
+    
+    border: none; /* إزالة الحدود الافتراضية */
+    box-shadow: 0 4px 15px rgba(111, 78, 55, 0.25); /* ظل ناعم للزر */
+    
+    transition: all 0.3s ease-in-out; /* انتقال ناعم لجميع الخصائص */
+}
+
+.btn-order i {
+    font-size: 1.1rem; /* حجم الأيقونة داخل الزر */
+}
+
+/* تأثير عند مرور الماوس */
+.btn-order:hover {
+    background: linear-gradient(145deg, #8a6d58, var(--primary-color)); /* عكس التدرج اللوني */
+    box-shadow: 0 6px 20px rgba(111, 78, 55, 0.4); /* ظل أقوى عند المرور */
+    transform: translateY(-3px); /* رفع الزر قليلاً */
+}
+
+/* تأثير عند الضغط */
+.btn-order:active {
+    transform: translateY(-1px); /* محاكاة الضغط على الزر */
+    box-shadow: 0 3px 10px rgba(111, 78, 55, 0.3); /* ظل أخف عند الضغط */
+}
+
+/* --- تنسيقات صفحة الدفع (Checkout) --- */
+.checkout-layout {
+    display: grid; /* استخدام شبكة لتقسيم الصفحة */
+    grid-template-columns: 2fr 1.3fr; /* قسم النموذج أكبر من الملخص */
+    gap: 50px; /* مسافة بين الأعمدة */
+    padding-bottom: 80px; /* مسافة سفلية للصفحة */
+}
+
+.customer-details h3, .order-summary h3 {
+    font-size: 1.8rem; /* حجم العنوان */
+    margin-bottom: 25px; /* مسافة سفلية */
+    color: var(--dark-color); /* لون غامق للعنوان */
+}
+
+.summary-box {
+    background-color: #fafafa; /* خلفية فاتحة للصندوق */
+    border: 1px solid #eee; /* حدود خفيفة */
+    padding: 25px; /* حشوة داخلية */
+    border-radius: 10px; /* زوايا مستديرة */
+}
+
+.summary-item, .summary-total {
+    display: flex; /* عرض مرن */
+    justify-content: space-between; /* توزيع العناصر على الأطراف */
+    margin-bottom: 15px; /* مسافة سفلية */
+    font-size: 1.1rem; /* حجم النص */
+}
+
+.summary-total {
+    border-top: 2px solid #ddd; /* خط علوي للفصل */
+    padding-top: 15px; /* حشوة أعلى */
+    font-weight: bold; /* نص عريض */
+    font-size: 1.3rem; /* حجم أكبر */
+    color: var(--primary-color); /* لون مميز */
+}
+
+.payment-method {
+    display: block; /* عرض كعنصر سطر */
+    background-color: #fafafa; /* خلفية فاتحة */
+    border: 1px solid #eee; /* حدود خفيفة */
+    padding: 20px; /* حشوة داخلية */
+    border-radius: 10px; /* زوايا مستديرة */
+    margin-bottom: 10px; /* مسافة سفلية */
+    cursor: pointer; /* تغيير شكل المؤشر */
+}
+
+.payment-method:has(input:checked) {
+    border-color: var(--primary-color); /* تغيير لون الحدود عند التحديد */
+    background-color: #fefaf6; /* خلفية مميزة عند التحديد */
+}
+
+.payment-method input {
+    display: none; /* إخفاء زر الاختيار */
+}
+
+.radio-label {
+    display: flex; /* عرض مرن */
+    align-items: center; /* محاذاة عمودية */
+    font-weight: bold; /* نص عريض */
+}
+
+.radio-label i {
+    font-size: 1.5rem; /* حجم الأيقونة */
+    margin-left: 15px; /* مسافة بين الأيقونة والنص */
+    color: var(--primary-color); /* لون الأيقونة */
+}
+
+.btn-submit-order {
+    width: 100%; /* عرض كامل للزر */
+    margin-top: 20px; /* مسافة أعلى الزر */
+    padding: 18px; /* حشوة داخلية */
+    font-size: 1.2rem; /* حجم النص */
+    display: inline-block; /* عرض كسطر مستقل */
+    background: var(--primary-color); /* خلفية بلون القهوة */
+    color: var(--light-color); /* لون النص أبيض */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    border-radius: 8px; /* زوايا مستديرة */
+    font-weight: bold; /* نص عريض */
+    border: none; /* إزالة الحدود */
+    cursor: pointer; /* تغيير شكل المؤشر */
+    font-family: 'Cairo', sans-serif; /* استخدام الخط العربي */
+    transition: background-color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.btn-submit-order:hover {
+    background-color: var(--dark-color); /* تغيير لون الزر عند المرور */
+}
+
+/* --- تنسيقات زر الرجوع وحقل إدخال المنتج --- */
+
+/* 1. زر الرجوع إلى القائمة */
+.back-to-menu-btn {
+    display: inline-block; /* عرض كسطر مستقل */
+    text-decoration: none; /* إزالة الخط تحت النص */
+    color: var(--primary-color); /* لون الزر */
+    font-weight: bold; /* نص عريض */
+    margin-bottom: 25px; /* مسافة قبل عنوان "طلبك" */
+    transition: color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.back-to-menu-btn i {
+    margin-left: 8px; /* مسافة بين الأيقونة والنص */
+}
+
+.back-to-menu-btn:hover {
+    color: var(--dark-color); /* تغيير اللون عند المرور */
+}
+
+/* 2. حقل إدخال المنتج داخل ملخص الطلب */
+.summary-box .product-label {
+    font-weight: bold; /* نص عريض */
+    color: #555; /* لون رمادي متوسط */
+}
+
+.summary-box .product-input {
+    border: none; /* إزالة الحدود */
+    border-bottom: 2px dashed #ccc; /* خط سفلي متقطع */
+    background: transparent; /* خلفية شفافة */
+    text-align: left; /* محاذاة النص لليسار */
+    font-family: 'Cairo', sans-serif; /* استخدام الخط العربي */
+    font-size: 1.1rem; /* حجم النص */
+    font-weight: bold; /* نص عريض */
+    width: 60%; /* عرض الحقل */
+    padding: 5px; /* حشوة داخلية */
+    transition: border-color 0.3s ease; /* حركة ناعمة عند تغيير اللون */
+}
+
+.summary-box .product-input:focus {
+    outline: none; /* إزالة الإطار الافتراضي */
+    border-bottom-color: var(--primary-color); /* تغيير لون الخط عند التركيز */
+}
+
+/* --- تنسيقات صفحة الشكر (Thank You) --- */
+.thank-you-page {
+    display: flex; /* عرض مرن */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    height: 100vh; /* ملء الشاشة بالكامل */
+    background-color: #fdfdfd; /* خلفية ناعمة */
+}
+
+.thank-you-box {
+    text-align: center; /* توسيط النص */
+    max-width: 500px; /* عرض أقصى للصندوق */
+}
+
+.thank-you-box i {
+    font-size: 5rem; /* حجم كبير للأيقونة */
+    color: #27ae60; /* لون أخضر يدل على النجاح */
+}
+.thank-you-box h1 {
+    font-size: 2.5rem; /* حجم كبير لعنوان الشكر */
+    color: var(--dark-color); /* لون غامق للعنوان */
+    margin: 20px 0; /* مسافة أعلى وأسفل العنوان */
+}
+
+.thank-you-box p {
+    font-size: 1.1rem; /* حجم متوسط للفقرة */
+    color: #555; /* لون رمادي للنص */
+    margin-bottom: 30px; /* مسافة سفلية للفقرة */
+}
+
+@media(max-width: 992px) {
+    .checkout-layout {
+        grid-template-columns: 1fr; /* تحويل التخطيط إلى عمود واحد في الشاشات الصغيرة */
+    }
+}
